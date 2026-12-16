@@ -27,6 +27,7 @@ Un agente de IA que trabaje en este directorio debe mantener fichas, notas y doc
 
 ## Principios de trabajo
 
+- Antes de consultar la ficha de un personaje, comprobar si el repositorio local está sincronizado con la rama correspondiente de GitHub, consultando el estado remoto actual. Si hay diferencias o no se puede verificar la conexión, indicarlo claramente y no asumir que la copia local es la última versión.
 - La ficha operativa actual debe vivir en YAML.
 - El YAML debe ser la fuente de verdad del estado actual, no del historial.
 - El historial de correcciones, migraciones o decisiones debe ir en `CHANGELOG.md`, no incrustado dentro de la ficha.
@@ -144,6 +145,7 @@ Todo lo que no esté en esos libros queda fuera del canon utilizable para esta c
 
 ## Higiene de repositorio
 
+- Trabajar directamente en `main`: no crear ramas para los cambios de este repositorio.
 - No commitear PDFs locales de consulta.
 - No commitear hojas de cálculo temporales de migración una vez volcada su información al YAML canónico.
 - No commitear documentos de especificación o plan generados para trabajo puntual, ni scripts o tests ad hoc de migración, salvo petición explícita del usuario.
