@@ -114,6 +114,7 @@ Solo puede usarse contenido que esté en alguno de estos libros:
 - `Combate definitivo`
 - `Bestiario 1`
 - `Guía del jugador avanzada`
+- `Advanced Class Guide` (Guía de clases avanzada)
 - `Bestiario 2`
 - `Guía del mar interior`
 - `La maldición del trono carmesí`
