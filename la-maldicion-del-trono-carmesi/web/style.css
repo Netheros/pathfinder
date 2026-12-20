@@ -71,3 +71,15 @@ article b{font-size:11px}
 .stat{font-size:13px}
 }
 
+
+.talents{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.talents .box{display:flex;flex-direction:column;color:#ded6cf}
+.talents h3{color:#fff1dc}
+.tags,.uses span,.shortcut{color:#e6be83}
+.tags:first-letter{text-transform:uppercase}
+.uses{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.uses span{margin-right:auto}
+.uses button:disabled{opacity:.5;cursor:default}
+.restore{margin:0 0 28px}
+.shortcut{width:100%;padding:14px 16px;margin-bottom:16px}
+@media(min-width:801px){nav div{gap:clamp(12px,2vw,28px)}}
