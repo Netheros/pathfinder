@@ -185,9 +185,9 @@ personaje:
       referencia: "familiar"
     - nombre: Estudiante veloz
       clave: "estudiante"
-      tipo: "Identificación pendiente"
-      descripcion: "La ficha de campaña atribuye a Estudiante veloz una reducción del tiempo de copia, sin indicar cuánto se reduce."
-      ejemplo: "Si el nombre corresponde a Fast Study de Magia definitiva, exige nivel 5 de mago y acelera la preparación diaria a 15 minutos, con un mínimo de 1 minuto para una preparación parcial. Ese descubrimiento no acelera la copia al grimorio. Confirma la equivalencia antes de aplicarlo."
+      tipo: "Descubrimiento arcano · Fast Study"
+      descripcion: "Requiere nivel 5 de mago. Preparas todos tus conjuros diarios en 15 minutos. Si preparas solo una parte, el tiempo se reduce proporcionalmente, con un mínimo de 1 minuto. El tiempo de copia al grimorio no cambia."
+      ejemplo: "Si dejas libre un espacio de nivel 2 al preparar tus conjuros por la mañana, más tarde puedes estudiar el grimorio y preparar Telaraña en ese espacio. Esta preparación adicional no permite sustituir un conjuro ya preparado ni recuperar un espacio gastado."
       referencia: "descubrimientos"
     - nombre: Conjuros penetrantes
       clave: "penetracion"
