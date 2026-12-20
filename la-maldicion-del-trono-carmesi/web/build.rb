@@ -18,3 +18,14 @@ data = names.zip(%w[personaje inventario grimorio personaje]).map do |name, root
 end
 raise 'Grimorio vacío' if data[2].fetch('conjuros').empty?
 File.write("#{out}/data.js", "const [P,I,G,J] = #{JSON.generate(data)};\n")
+
+# El navegador conserva los ficheros sin cambios y renueva los que han cambiado.
+require 'digest'
+page = "#{out}/index.html"
+html = File.read(page)
+%w[style.css data.js assets/equipo.js app.js].each do |asset|
+  version = Digest::SHA256.file("#{out}/#{asset}").hexdigest[0, 12]
+  html.gsub!(%("#{asset}"), %("#{asset}?v=#{version}"))
+end
+File.write(page, html)
+
