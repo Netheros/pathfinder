@@ -230,3 +230,80 @@ a{color:var(--red)}
   .panel,.box,details,.row{break-inside:avoid}
   textarea{height:auto;field-sizing:content}
 }
+
+/* Equipo de Netheros */
+.inks{position:absolute;width:0;height:0;pointer-events:none}
+.gear-heading,.piece,.wardrobe,.gear-slot{display:flex;align-items:center}
+.gear-heading{gap:20px;margin-bottom:12px}
+.gear-heading h2{flex:1;margin:0}
+.wardrobe{position:relative;isolation:isolate;justify-content:space-between;padding:18px 3%;min-height:clamp(464px,59vh,636px);background:radial-gradient(ellipse at center,#fff9e9a1,#dfbf811f 68%,#af792635);border:1px solid #af8954;box-shadow:inset 0 0 0 4px #f4e4c4,inset 0 0 0 5px #b28a5080}
+#portrait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:-1}
+.doll{position:absolute;width:43%;height:100%;stroke:none}
+.layer{cursor:pointer;pointer-events:visiblePainted;filter:drop-shadow(0 3px 4px #270a0790)}
+.layer.lit,.layer:hover,.locator{filter:drop-shadow(0 0 5px #fdb633) drop-shadow(0 0 3px #8f4611)}
+.rack{display:grid;gap:clamp(12px,2.4vh,30px);width:29%}
+.gear-slot{min-height:88px;gap:14px;justify-content:flex-start;background:#fff8e4bf;text-align:left;padding:10px 12px;border:1px solid #b8945e;box-shadow:inset 0 0 0 3px #f4e5c986,0 1px 3px #76521b20}
+.gear-slot svg{width:58px;height:58px;padding:5px;border:2px solid #b08a55;border-radius:6px;box-shadow:inset 0 0 0 2px #402115;background:radial-gradient(#805530,#211820 86%)}
+.gear-slot[aria-pressed=true],.gear-slot[aria-pressed=true]:hover{background:linear-gradient(120deg,#792123,#46121a);color:#fff4d8;border-color:#976328;box-shadow:inset 0 0 0 2px #d29e58,0 2px 6px #52161a47}
+.gear-slot[aria-pressed=true] small{color:#f8cf82}
+.gear-slot.muted svg{filter:grayscale(1);opacity:.55}
+.gear-slot b{display:block;font:600 17px/1.23 Georgia}
+.gear-slot small,.piece small{display:block;color:#833728;font:700 13px var(--display);letter-spacing:.04em;margin-bottom:3px}
+.piece{margin-top:12px;gap:18px;justify-content:space-between;border-block:1px solid #aa814f;background:#fff8e56b;padding:12px 20px}
+.piece h3{margin:0 0 4px}
+.piece button,.gear-heading button{flex:none}
+.gear-note{font:14px/1.45 system-ui;text-align:center;margin:14px auto;color:#614635}
+.equip-link{margin:16px 0}
+@media(min-width:976px) and (max-width:1180px){
+  #tabs button{padding-inline:4px;gap:5px;font-size:14px}
+  #tabs button svg{width:16px}
+}
+@media(max-width:1030px){
+  .gear-slot{padding:9px;gap:8px}
+  .gear-slot b{font-size:16px}
+  .gear-slot svg{width:48px;height:48px}
+  .rack{width:30%}
+  .wardrobe{padding-inline:2%}
+}
+@media(max-width:900px){
+  #tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+  #tabs button,#tabs button:nth-child(-n+3){grid-column:auto;flex-direction:row;gap:6px;min-height:42px;padding:6px 1px;font-size:14px}
+  .wardrobe{min-height:460px}
+  .gear-slot{flex-direction:column;text-align:center;gap:3px;padding:6px 4px;justify-content:center;min-height:106px}
+  .gear-slot b{font-size:15px}
+  .gear-slot small{font-size:12px;margin:0}
+  .gear-slot svg{height:42px;width:42px;padding:3px}
+  .rack{gap:8px;width:26%}
+  .doll{width:51%}
+}
+@media(max-width:660px){
+  #tabs button,#tabs button:nth-child(-n+3){font-size:13px;white-space:normal;line-height:1.2}
+  #tabs button svg{display:none}
+  .gear-heading{gap:6px}
+  .gear-heading h2{font-size:19px;gap:5px}
+  .gear-heading h2:before{display:none}
+  .gear-heading button,.piece button{font-size:14px;min-height:44px;padding:6px 9px}
+  .gear-slot b{display:none}
+  .gear-slot small{font:500 11px/1.2 system-ui;letter-spacing:0}
+  .gear-slot{min-height:69px;padding:4px 0;gap:4px}
+  .gear-slot svg{width:42px;height:42px}
+  .rack{width:20%;max-width:80px}
+  .wardrobe{min-height:clamp(348px,92vw,490px);padding:10px 2%}
+  .doll{width:65%}
+  .piece{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 4px}
+  #effect{display:contents}
+  .piece h3{grid-area:1/1;font-size:16px;line-height:1.28;margin:0}
+  .piece small{display:none}
+  .piece button{grid-area:1/2}
+  .piece p{grid-area:2/1/3/3;font-size:16px}
+  .gear-note{margin-top:9px}
+}
+@media(max-width:380px){
+  #tabs button,#tabs button:nth-child(-n+3){font-size:11.5px}
+  .gear-slot small{font-size:10px}
+  .gear-heading h2{font-size:17px}
+}
+@media print{
+  .gear-heading button,.piece button,.gear-note,.equip-link{display:none}
+  .wardrobe,.piece{break-inside:avoid}
+}
