@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-20
+
+### Inventario de Netheros
+
+Sesión 28: Cresida entrega dos pergaminos de teletransporte a Netheros. La cantidad total pasa de 1 a 3, con ubicación provisional `tunica`. El nivel de lanzador de los dos nuevos pergaminos queda pendiente de confirmar.
+
 ## 2026-06-28
 
 ### Inventario de Netheros
