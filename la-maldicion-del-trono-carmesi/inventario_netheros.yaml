@@ -129,10 +129,10 @@ inventario:
         - "Nivel de lanzador 9."
 
     - nombre: Pergamino de teletransporte
-      cantidad: 1
+      cantidad: 3
       ubicacion: tunica
       notas:
-        - "Nivel de lanzador 9."
+        - "Nivel de lanzador 9 confirmado para uno de los pergaminos; pendiente de confirmar para los otros dos."
 
     - nombre: Pocion de invisibilidad
       cantidad: 1
