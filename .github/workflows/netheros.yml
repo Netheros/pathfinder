@@ -1,0 +1,37 @@
+name: Ficha de Netheros
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'la-maldicion-del-trono-carmesi/web/**'
+      - 'la-maldicion-del-trono-carmesi/*.yaml'
+      - '.github/workflows/netheros.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-netheros
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cd la-maldicion-del-trono-carmesi/web
+          ruby build.rb
+          node --check _site/app.js
+          node --check _site/data.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: la-maldicion-del-trono-carmesi/web/_site
+      - id: deployment
+        uses: actions/deploy-pages@v4

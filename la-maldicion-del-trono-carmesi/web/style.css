@@ -1,0 +1,73 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#100f12;color:#f5ead8;font:16px/1.5 system-ui;color-scheme:dark}
+header,nav{background:#161418;border-bottom:1px solid #423632}
+main,header div,nav div,article{width:min(1120px,92%);margin:auto}
+header div,button,.row,nav div,summary{display:flex;align-items:center;gap:10px}
+header div{height:68px;font:19px Georgia}
+button,input,textarea,select{font:inherit;color:inherit;background:#211e22;border:1px solid #51423b;border-radius:6px;padding:8px 13px}
+button,summary{cursor:pointer}
+button:hover,summary:hover{color:#ffdc99;border-color:#c49c64;background:#30262a}
+header button{margin-left:auto;background:#812638;border-color:#ae4451;font:15px system-ui;white-space:nowrap}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header div>svg{color:#dfb570;width:34px;height:34px}
+
+section{background:linear-gradient(90deg,#0f0c10 2%,transparent 65%),url(assets/netheros.webp) center 40%/cover;border-bottom:1px solid #664539}
+article{padding:clamp(34px,4vw,70px) 0;text-shadow:0 2px 6px black}
+h1,h2,h3{font-family:Georgia;font-weight:400;margin:0}
+h1{font-size:clamp(54px,6.6vw,96px);line-height:1.17;letter-spacing:-.04em}
+article p{margin:7px 0;color:#e0d4c8}
+article b,small{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:#dfb778}
+article b{display:flex;align-items:center;gap:12px}
+article b:after{content:'';width:65px;border-top:1px solid}
+article span{color:#daac72;margin:0 8px}
+nav div{overflow:auto;gap:30px}
+nav button{background:none;border:none;padding:17px 2px;border-radius:0;color:#c3b9b3;white-space:nowrap;border-bottom:2px solid transparent}
+nav button.active{border-color:#d8aa6a;color:#edc78d}
+nav svg{width:20px}
+
+main{padding:28px 0 70px}
+h2{font-size:27px;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#594638,transparent)}
+.grid,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.stats{grid-template-columns:repeat(6,1fr)}
+.box,.stat,details{background:#1b191d;border:1px solid #3c3434;border-radius:9px;padding:19px;min-width:0}
+.stat{flex-direction:column;gap:4px;padding:15px 3px;background:linear-gradient(#221e21,#19181c);color:#e6d9c9;font-size:14px}
+.stat svg,h3 svg{color:#dcaf71}
+.stat strong{font:34px Georgia;color:#fff4de}
+.stat b{color:#ebc48b;border:1px solid #604b39;background:#312822;border-radius:20px;padding:1px 14px}
+h3{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:12px}
+.row,summary{justify-content:space-between;padding:9px 0}
+.row+.row,details details{border-top:1px solid #383134}
+.row button{padding:4px 11px;color:#ecc38b}
+.hp{font:32px Georgia}
+.hp span{font-size:21px;color:#baafa8}
+progress{width:100%;accent-color:#ce4151;height:16px}
+input[type=number]{width:85px}
+details{margin:8px 0;padding:6px 16px;overflow-wrap:anywhere}
+summary:after{content:'＋';color:#dfb778}
+details[open]>summary:after{content:'−'}
+summary span{margin-left:auto;color:#cfb893;font-size:14px}
+.field{margin:10px 0;color:#d9d1c9;white-space:pre-line}
+.field b{color:#dbb782;font-weight:500}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+textarea{width:100%;min-height:320px}
+dialog{background:#1c191d;border:1px solid #795b40;color:inherit;border-radius:12px;width:min(440px,94%)}
+dialog::backdrop{background:#000a}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#46212a;padding:16px 26px;border:1px solid #dbad73;border-radius:8px;text-align:center;min-width:260px}
+a{color:#dbb782}
+footer{margin-top:30px;font-size:14px;color:#b8aea6}
+
+@media(max-width:800px){.stats{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:1fr}
+nav div{gap:20px}
+header div{font-size:16px}
+section{background-position:66% center}
+article{background:linear-gradient(90deg,#100d10a8,transparent)}
+article p{max-width:60%;font-size:14px}
+.stats{gap:8px}
+header button{padding:7px}
+article b{font-size:11px}
+.stat{font-size:13px}
+}
+
