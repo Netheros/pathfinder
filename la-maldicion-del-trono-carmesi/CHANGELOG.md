@@ -2,6 +2,12 @@
 
 ## 2026-12-20
 
+### Aptitudes y dotes de Netheros
+
+Se amplían las cuatro aptitudes y las trece entradas de dotes y capacidades con ejemplos y referencias para la web. El Reglamento básico distingue Paso dimensional (acción estándar, 30 pies por nivel al día, tramos de 5 pies por viajero) de Desplazamiento (Guía del jugador avanzada, acción rápida, como Puerta dimensional). La web registra la reserva de Paso dimensional en pies. Dureza suma 10 PG a 10 DG y se conserva el total de 74 PG. Alerta depende de la proximidad de Jocorax.
+
+Estudiante veloz queda pendiente de identificación. Fast Study de Magia definitiva modifica la preparación diaria y no se ha aplicado como reducción de copia.
+
 ### Inventario de Netheros
 
 Sesión 28: Cresida entrega dos pergaminos de teletransporte a Netheros. La cantidad total pasa de 1 a 3, con ubicación provisional `tunica`. El nivel de lanzador de los dos nuevos pergaminos queda pendiente de confirmar.

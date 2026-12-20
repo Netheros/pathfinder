@@ -65,7 +65,7 @@ function summary(p){
     `<div class="maneuvers"><span title="Bonificador de maniobras de combate">BMC <b>${sign(m.bmc)}</b></span>
     <span title="Defensa contra maniobras de combate">DMC <b>${m.dmc}</b></span></div>`)
   const quick=p===P?`<div class="quick">
-    <button onclick="go(6)">${icon(11)}<span><b>Aptitudes</b>${powers().filter(([,v])=>v.uso?.usos_por_dia).map(([k,v])=>powerName(k)+' '+available(k,v.uso.usos_por_dia)+'/'+v.uso.usos_por_dia).join(' · ')}</span></button>
+    <button onclick="go(6)">${icon(11)}<span><b>Aptitudes</b>${summaryPowers()}</span></button>
     <button onclick="go(2)">${icon(4)}<span><b>Grimorio</b>${G.conjuros.length} conjuros · Nivel de lanzador ${P.clase.nivel_lanzador}</span></button>
     <button onclick="go(4)">${icon(6)}<span><b>${esc(J.identidad.nombre)}</b>${esc(J.identidad.raza)} · ${Math.min(state.raven??J.combate.puntos_de_golpe.total,J.combate.puntos_de_golpe.total)} PG</span></button>
     </div>`:''
@@ -120,59 +120,162 @@ function render(i){
     talents, equipmentPage
   ][i]()
   if(i===2)filterBook()
+  if(i===6)refreshJump()
   if(i===7 && chosen>=0)refreshGear()
 }
 function go(i) {
-  if (i===7 || location.hash==='#equipamiento') {
-    history.replaceState(null,'',location.pathname+location.search+(i===7?'#equipamiento':''))
+  if ([6,7].includes(i) || ['#aptitudes','#equipamiento'].includes(location.hash)) {
+    history.replaceState(null,'',location.pathname+location.search+(i===7?'#equipamiento':i===6?'#aptitudes':''))
   }
   render(i)
-  if(i===7 || tabs.getBoundingClientRect().top<=1 || view.getBoundingClientRect().top<0) {
+  if(i===6 || i===7 || tabs.getBoundingClientRect().top<=1 || view.getBoundingClientRect().top<0) {
     window.scrollTo(0,window.scrollY+view.getBoundingClientRect().top-tabs.offsetHeight-18)
   }
 }
 function resetSlots(){for(let k in state)if(/^(Nivel|Conjuración)\d/.test(k))delete state[k];save();render(2)}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function filterBook(){let arr=G.conjuros.filter(x=>(!l.value||x.nivel==l.value)&&(!e.value||x.escuela==e.value)&&norm(x.nombre+' '+x.alias_en_ingles).includes(norm(q.value)));list.innerHTML=arr.length+' conjuros'+arr.map(x=>detail(x.nombre,fields(x),'Nivel '+x.nivel+' · '+x.escuela)).join('')}
-const powers = () => entries(P.aptitudes)
-const powerName = k => k === 'heroe_de_korvosa' ? 'Héroe de Korvosa' : label(k)
-function available(k, max) {
-  return Math.max(0, Math.min(max, state['uso:'+k] ?? max))
+const powers=()=>entries(P.aptitudes)
+const powerName=k=>k==='heroe_de_korvosa'?'Héroe de Korvosa':label(k)
+const limit=p=>p.uso?.pies_por_dia??p.uso?.usos_por_dia
+const poolKey=k=>(P.aptitudes[k]?.uso?.pies_por_dia?'pies:':'uso:')+k
+function available(k,max){
+  const saved=state[poolKey(k)]
+  // El contador antiguo solo distinguía entre gastado y disponible.
+  const legacy=k==='paso_dimensional'&&state['uso:'+k]===0?0:max
+  return Math.max(0,Math.min(max,saved??legacy))
 }
-function changePower(index, delta) {
-  const [k, power] = powers()[index]
-  const max = power.uso.usos_por_dia
-  state['uso:'+k] = Math.max(0, Math.min(max, available(k,max)+delta))
+function summaryPowers(){
+  return powers().filter(([,p])=>limit(p)).map(([k,p])=>
+    powerName(k)+' '+available(k,limit(p))+'/'+limit(p)+(p.uso.pies_por_dia?' pies':'')).join(' · ')
+}
+const sources={
+  mago:['Reglamento básico · Mago','coreRulebook/classes/wizard.html'],
+  familiar:['Reglamento básico · Familiares','coreRulebook/classes/wizard.html'],
+  escuela:['Guía del jugador avanzada · Teletransporte','advancedPlayersGuide/coreClasses/wizard.html'],
+  dotes:['Reglamento básico · Dotes','coreRulebook/feats.html'],
+  pergaminos:['Reglamento básico · Creación de pergaminos','coreRulebook/magicItems/magicItemCreation.html'],
+  descubrimientos:['Magia definitiva · Descubrimientos arcanos','ultimateMagic/spellcastingClassOptions/wizard.html'],
+  magia:['Reglamento básico · Magia','coreRulebook/magic.html'],
+  puerta:['Reglamento básico · Puerta dimensional','coreRulebook/spells/dimensionDoor.html'],
+  ficha:['Ficha de Netheros · Campaña','https://github.com/Netheros/pathfinder/blob/main/la-maldicion-del-trono-carmesi/ficha_netheros.yaml']
+}
+function citation(id){
+  const [book,url]=sources[id]||sources.ficha
+  return `<a target="_blank" rel="noopener noreferrer" href="${url.startsWith('https:')?url:'https://legacy.aonprd.com/'+url}">${book}</a>`
+}
+function powerControl(k,p){
+  const max=limit(p)
+  if(!max)return ''
+  const n=available(k,max)
+  if(p.uso.pies_por_dia){
+    const step=p.uso.incremento_pies
+    return `<div class="jump"><div class="jump-input">
+      <label>Pies por salto<input id="distance" type="number" value="${step}" min="${step}" max="${max}" step="${step}" oninput="refreshJump()"></label>
+      <label>Acompañantes<input id="company" type="number" value="0" min="0" max="${max/step-1}" step="1" oninput="refreshJump()"></label></div>
+      <div class="uses"><strong id="remaining" aria-live="polite">${n} / ${max} pies</strong>
+      <button id="spend" onclick="changePower('paso_dimensional',-1)">Gastar ${step} pies</button>
+      <button id="restore" onclick="changePower('paso_dimensional',1)">Devolver ${step} pies</button></div>
+      <span id="jumpInfo" role="status"></span></div>`
+  }
+  return `<div class="uses" id="charge"><strong aria-live="polite">${n} / ${max} usos</strong>
+    <button onclick="changePower('${k}',-1)" ${n?'':'disabled'}>Usar</button>
+    <button onclick="changePower('${k}',1)" ${n===max?'disabled':''}>Recuperar 1</button></div>`
+}
+function refreshJump(){
+  const el=id=>document.getElementById(id)
+  if(!el('distance'))return
+  const p=P.aptitudes.paso_dimensional,max=limit(p),n=available('paso_dimensional',max)
+  const d=el('distance'),c=el('company')
+  const cost=d.validity.valid&&c.validity.valid ? d.valueAsNumber*(1+c.valueAsNumber):0
+  el('remaining').textContent=n+' / '+max+' pies'
+  el('spend').disabled=!cost||cost>n
+  el('restore').disabled=!cost||n+cost>max
+  el('spend').textContent=cost?'Gastar '+cost+' pies':'Gastar'
+  el('restore').textContent=cost?'Devolver '+cost+' pies':'Devolver'
+  el('jumpInfo').textContent=!cost?'Introduce una distancia en tramos de 5 pies y un número entero de acompañantes.':cost>n?'Reserva insuficiente para otro salto de este coste.':''
+  return cost
+}
+function changePower(k,direction){
+  const p=P.aptitudes[k],max=limit(p)
+  const cost=p.uso.pies_por_dia?refreshJump():1
+  const next=available(k,max)+direction*cost
+  if(!cost||next<0||next>max)return
+  state[poolKey(k)]=next
   save()
-  document.getElementById('power'+index).innerHTML = controls(k,index,max)
+  if(p.uso.pies_por_dia)refreshJump()
+  else document.getElementById('charge').outerHTML=powerControl(k,p)
 }
-function controls(k,index,max) {
-  const n = available(k,max)
-  return `<span aria-live="polite">${n} / ${max} usos disponibles</span>
-    <button onclick="changePower(${index},-1)" ${n?'':'disabled'}>Usar</button>
-    <button onclick="changePower(${index},1)" ${n===max?'disabled':''}>Recuperar 1</button>`
-}
-function recoverPowers() {
-  powers().forEach(([k]) => delete state['uso:'+k])
+function recoverPowers(){
+  powers().forEach(([k])=>{delete state['uso:'+k];delete state['pies:'+k]})
   save()
   render(6)
 }
-function talents() {
-  const cards = powers().map(([k,p],i) => {
-    const max = p.uso?.usos_por_dia
-    const tags = [p.tipo, p.uso?.accion && 'Acción '+p.uso.accion,
-      p.alcance?.actual, ...Object.values(p.valores_actuales || {})]
-    return box(max?11:13,esc(powerName(k)),
-      '<div class="tags">'+tags.filter(Boolean).map(esc).join(' · ')+'</div>'+
-      '<p>'+esc(p.descripcion)+'</p>'+
-      (p.alcance?.formula?'<div>Alcance según nivel · '+esc(p.alcance.formula)+'</div>':'')+
-      (max?`<div class="uses" id="power${i}">${controls(k,i,max)}</div>`:''))
-  })
-  const feats = P.dotes_y_capacidades_de_clase.map(d =>
-    '<div class="box"><h3>'+esc(d.nombre)+'</h3>'+esc(d.descripcion)+'</div>')
-  return '<h2>Aptitudes especiales</h2><div class="grid talents">'+cards.join('')+
-    '</div><button class="restore" onclick="recoverPowers()">Recuperar todos los usos diarios</button>'+
-    '<h2>Dotes y capacidades de clase</h2><div class="grid talents">'+feats.join('')+'</div>'
+function tip(k){
+  const nl=P.clase.nivel_lanzador,level=P.clase.nivel,int=P.atributos.inteligencia.modificador
+  const conc=nl+int,feats=P.dotes_y_capacidades_de_clase
+  const pen=nl+feats.filter(x=>['penetracion','penetracion_mayor'].includes(x.clave)).length*2
+  const test=(label,n)=>`<button onclick="roll('${label}',${n})">${icon(1)}${label} ${sign(n)}</button>`
+  switch(k){
+    case 'encantamiento_del_convocador':return `Convocar monstruo III y IV · ${nl} + ${Math.max(1,Math.floor(level/2))} = ${nl+Math.max(1,Math.floor(level/2))} asaltos.`
+    case 'desplazamiento':return `Alcance de ${esc(P.aptitudes.desplazamiento.alcance.actual)} · 3 + ${int} de Inteligencia = ${3+int} usos diarios.`
+    case 'paso_dimensional':return 'Coste en pies = distancia × viajeros, incluido Netheros.'
+    case 'dureza':return `Con ${level} DG aporta ${Math.max(3,level)} PG en total. La ficha registra ${P.combate.puntos_de_golpe.total} PG.`
+    case 'iniciativa':return `Destreza ${sign(P.atributos.destreza.modificador)} · Dote +4`+test('Iniciativa',P.combate.iniciativa.total)
+    case 'alerta':return ['percepcion','averiguar_intenciones'].map(id=>{
+      const h=P.habilidades[id]
+      return label(id)+' · Con Jocorax '+sign(h.total)+' · Sin él '+sign(h.total-h.bonificadores.dote_alerta)
+    }).join('<br>')
+    case 'penetracion':case 'penetracion_mayor':return `Nivel de lanzador ${nl} + ${pen-nl} de dotes`+test('Superar RC',pen)
+    case 'combate':return `Concentración habitual ${sign(conc)} · A la defensiva ${sign(conc+4)}`+
+        test('A la defensiva',conc+4)
+    case 'soltura':return `Telaraña · CD ${magic.dificultad_salvacion.base_por_nivel.nivel_2} + 1 = ${magic.dificultad_salvacion.conjuracion_por_nivel.nivel_2} de Reflejos.`
+    case 'escuela':return levels.filter(i=>i>0).map(i=>'N'+i+' · '+normal(i)+' + '+special(i)).join('  /  ')
+    default:return ''
+  }
 }
+function referenceCard(k,p,title){
+  const extra={desplazamiento:'puerta',estudiante:'magia',combate:'magia',penetracion:'magia',penetracion_mayor:'magia',alerta:'dotes',opuestas:'descubrimientos'}[k]
+  const line=tip(k)
+  const tags=[p.tipo,p.uso?.accion&&'Acción '+p.uso.accion,...Object.values(p.valores_actuales||{})].filter(Boolean).join(' · ')
+  const calc=k==='combate'?'<p>Por nivel de conjuro</p><div class="dc-table">'+levels.map(i=>'<span>Nivel '+i+'<b>CD '+(15+2*i)+'</b></span>').join('')+'</div>':''
+  return `<section class="box ability">
+    <h3>${icon(limit(p)?11:13)}${esc(title)}</h3>
+    <div class="tags">${esc(tags)}</div>
+    <p>${esc(p.descripcion)}</p>
+    ${line?'<div class="effect-line">'+line+'</div>':''}
+    ${powerControl(k,p)}
+    <details><summary>Ejemplo y reglas</summary><div class="reference">
+    ${p.alcance?.formula?'<p>'+esc(p.alcance.formula)+'.</p>':''}
+    <p>${esc(p.ejemplo||'')}</p>${calc}
+    ${citation(p.referencia)}${extra?citation(extra):''}
+    </div></details></section>`
+}
+function talents(){
+  const cards=powers().sort((a,b)=>Number(!!limit(b[1]))-Number(!!limit(a[1])))
+  return `<div class="handbook">
+    <div class="controls"><input type="search" id="lookup" aria-label="Buscar en dotes y aptitudes" placeholder="Buscar por nombre, efecto o conjuro…" oninput="filterTalents()">
+    <button id="toggleRules" onclick="expandRules(this)">Abrir ejemplos</button></div>
+    <div class="group"><h2>Aptitudes especiales</h2><div class="grid talents">
+    ${cards.map(([k,p])=>referenceCard(k,p,powerName(k))).join('')}</div>
+    <button class="restore" onclick="recoverPowers()">Recuperar recursos diarios</button></div>
+    <div class="group"><h2>Dotes y capacidades de clase</h2><div class="grid talents">
+    ${P.dotes_y_capacidades_de_clase.map(d=>referenceCard(d.clave,d,d.nombre)).join('')}</div></div>
+    <p id="noneFound" hidden>No hay coincidencias. Prueba con «salvación» o «concentración».</p>
+    </div>`
+}
+function filterTalents(){
+  const term=norm(document.getElementById('lookup').value.trim())
+  document.querySelectorAll('.ability').forEach(card=>card.hidden=!norm(card.textContent).includes(term))
+  document.querySelectorAll('.handbook .group').forEach(g=>g.hidden=!g.querySelector('.ability:not([hidden])'))
+  document.getElementById('noneFound').hidden=!!document.querySelector('.ability:not([hidden])')
+}
+function expandRules(button){
+  const open=button.textContent==='Abrir ejemplos'
+  document.querySelectorAll('.ability details').forEach(d=>d.open=open)
+  button.textContent=open?'Cerrar ejemplos':'Abrir ejemplos'
+}
+
 if(location.hash==='#equipamiento') go(7)
+else if(location.hash==='#aptitudes') go(6)
 else render(0)

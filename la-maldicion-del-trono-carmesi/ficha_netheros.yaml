@@ -142,74 +142,144 @@ personaje:
 
   dotes_y_capacidades_de_clase:
     - nombre: Escuela de magia (Conjuración)
-      descripcion: "Conjuro adicional preparado por nivel de conjuro de conjuración."
+      clave: "escuela"
+      tipo: "Escuela arcana"
+      descripcion: "Desde el nivel de conjuro 1 tienes un espacio adicional por cada nivel que puedas lanzar. Resérvalo para un conjuro de Conjuración que esté en tu grimorio."
+      ejemplo: "Puedes preparar Telaraña en el espacio de especialista de nivel 2. Acelerar pertenece a Transmutación y necesita un espacio ordinario."
+      referencia: "mago"
     - nombre: Escuelas opuestas
-      descripcion: "Adivinación cuesta 2 espacios; Encantamiento queda reducido a coste normal por Estudios opuestos."
+      clave: "opuestas"
+      tipo: "Escuela arcana"
+      descripcion: "Cada conjuro de Adivinación ocupa dos espacios del nivel correspondiente. Encantamiento cuesta uno gracias a Estudios opuestos."
+      ejemplo: "Detectar pensamientos requiere dos espacios ordinarios de nivel 2. Si creas un objeto que exige un conjuro de Adivinación, aplica −4 a las pruebas de fabricación afectadas."
+      referencia: "mago"
     - nombre: Inscribir pergamino
-      descripcion: "Crear pergaminos de conjuros conocidos."
+      clave: "pergamino"
+      tipo: "Creación de objetos"
+      descripcion: "Como mago obtienes esta dote a nivel 1. Para inscribir un conjuro debes tenerlo preparado. La escritura consume esa preparación y los componentes materiales que requiera."
+      ejemplo: "Los materiales básicos cuestan 12,5 po × nivel del conjuro × nivel de lanzador. Para Acelerar, de nivel 3, con nivel de lanzador 5, reserva 187,5 po. Suma los componentes costosos cuando proceda."
+      referencia: "pergaminos"
     - nombre: Dureza
-      descripcion: "+3 PG +1 PG por nivel."
+      clave: "dureza"
+      tipo: "Dote general"
+      descripcion: "Ganas 3 PG por los tres primeros dados de golpe en conjunto y 1 PG por cada dado adicional."
+      ejemplo: "Al pasar de 10 a 11 dados de golpe, esta dote aporta un punto adicional. No vuelvas a sumar su bonificación al usar el contador de vida."
+      referencia: "dotes"
     - nombre: Iniciativa mejorada
-      descripcion: "+4 iniciativa."
+      clave: "iniciativa"
+      tipo: "Dote de combate"
+      descripcion: "Añade +4 a las pruebas de iniciativa. La cifra del resumen ya incluye la bonificación."
+      ejemplo: "Al comenzar el encuentro, tira una vez para determinar el orden de actuación. El +4 solo modifica la iniciativa."
+      referencia: "dotes"
     - nombre: Escuela especialista (Teletransporte)
-      descripcion: "Otorga poderes de desplazamiento."
+      clave: "teletransporte"
+      tipo: "Escuela arcana"
+      descripcion: "Teletransporte es una subescuela de Conjuración. Sustituyes Dardo ácido por Desplazamiento y conservas los demás poderes de la escuela."
+      ejemplo: "Usa Desplazamiento para un salto corto con destino visible. Si tienes que llevar aliados, consulta la reserva de Paso dimensional. Cada poder lleva su propio contador."
+      referencia: "escuela"
     - nombre: Alerta
-      descripcion: "+2 Percepción y Averiguar Intenciones (familiar cuervo)."
+      clave: "alerta"
+      tipo: "Beneficio de Jocorax"
+      descripcion: "Mientras Jocorax esté al alcance de tu mano, obtienes Alerta. Suma +2 a Percepción y Averiguar intenciones. En cada habilidad con 10 rangos o más, el bono sube a +4."
+      ejemplo: "Si Jocorax se aleja para explorar, usa el valor sin Alerta. Cuando vuelva a tu alcance recuperas el beneficio."
+      referencia: "familiar"
     - nombre: Estudiante veloz
-      descripcion: "Reduce tiempo de copia de conjuros."
+      clave: "estudiante"
+      tipo: "Identificación pendiente"
+      descripcion: "La ficha de campaña atribuye a Estudiante veloz una reducción del tiempo de copia, sin indicar cuánto se reduce."
+      ejemplo: "Si el nombre corresponde a Fast Study de Magia definitiva, exige nivel 5 de mago y acelera la preparación diaria a 15 minutos, con un mínimo de 1 minuto para una preparación parcial. Ese descubrimiento no acelera la copia al grimorio. Confirma la equivalencia antes de aplicarlo."
+      referencia: "descubrimientos"
     - nombre: Conjuros penetrantes
-      descripcion: "+2 vs resistencia a conjuros."
+      clave: "penetracion"
+      tipo: "Dote general"
+      descripcion: "Suma +2 a la prueba de nivel de lanzador para superar la resistencia a conjuros (RC). Solo se tira si el conjuro admite RC y la criatura la tiene."
+      ejemplo: "Compara el resultado con la RC del objetivo. Si la igualas o superas, resuelve el conjuro y su posible salvación. La CD de esa salvación no aumenta por esta dote."
+      referencia: "dotes"
     - nombre: Conjuros penetrantes mayores
-      descripcion: "+4 total vs resistencia a conjuros."
+      clave: "penetracion_mayor"
+      tipo: "Dote general"
+      descripcion: "Requiere Conjuros penetrantes. Añade otro +2 a la misma prueba, para un total conjunto de +4."
+      ejemplo: "Haz una sola prueba por criatura resistente afectada. El botón ya incluye ambas dotes."
+      referencia: "dotes"
     - nombre: Conjurar en combate
-      descripcion: "+4 concentración defensiva."
+      clave: "combate"
+      tipo: "Dote general"
+      descripcion: "Suma +4 a las pruebas de concentración al lanzar a la defensiva o estando apresado, también al usar aptitudes sortílegas en esas condiciones."
+      ejemplo: "Al lanzar a la defensiva evitas provocar ataques de oportunidad por el lanzamiento. La CD es 15 + dos veces el nivel del conjuro. Si fallas, pierdes el conjuro. La CD por estar apresado se calcula de otra forma."
+      referencia: "dotes"
     - nombre: Soltura con escuela (Conjuración)
-      descripcion: "+1 CD conjuros de conjuración."
+      clave: "soltura"
+      tipo: "Dote general"
+      descripcion: "Aumenta en 1 la CD de las tiradas de salvación contra tus conjuros de Conjuración. La columna de Conjuración del grimorio ya incluye la mejora."
+      ejemplo: "Telaraña obliga a tirar Reflejos y se beneficia de la dote. Convocar monstruo III no concede salvación, así que aquí no se aplica."
+      referencia: "dotes"
     - nombre: Estudios opuestos (Encantamiento)
-      descripcion: "Los conjuros de Encantamiento dejan de costar 2 espacios y desaparece el penalizador de -4 a Fabricar objetos mágicos de esa escuela."
+      clave: "estudios"
+      tipo: "Descubrimiento arcano"
+      descripcion: "Requiere nivel 9 de mago. Preparar Encantamiento vuelve a costar un espacio. También desaparece el −4 a Conocimiento de conjuros al fabricar objetos de esa escuela."
+      ejemplo: "Hechizar persona cuesta un espacio ordinario de nivel 1. El espacio de especialista sigue reservado a Conjuración y Adivinación conserva sus restricciones."
+      referencia: "descubrimientos"
 
   aptitudes:
     encantamiento_del_convocador:
-      tipo: capacidad de clase (Conjuración)
+      tipo: "Poder sobrenatural · Conjuración"
       descripcion: >
-        Los conjuros de convocación (subescuela de conjuración) que lanzas tienen
-        una duración aumentada. Añades 1/2 de tu nivel de mago en asaltos
-        adicionales a la duración base del conjuro.
+        Cuando lanzas un conjuro de la subescuela de convocación, alargas su duración
+        en tantos asaltos como la mitad de tu nivel de mago, redondeando hacia abajo
+        y con un mínimo de uno.
       valores_actuales:
         duracion_adicional: "+5 asaltos"
+      ejemplo: >
+        Si prolongas un conjuro con la dote metamágica correspondiente, duplica
+        la duración base y añade después los asaltos de este poder una sola vez.
+        Telaraña pertenece a otra subescuela y conserva su duración habitual.
+      referencia: mago
 
     desplazamiento:
-      tipo: poder de escuela (Teletransporte)
+      tipo: "Poder sobrenatural · Teletransporte"
       uso:
         accion: rápida
         usos_por_dia: 10
       alcance:
-        formula: "5 pies por cada 2 niveles"
+        formula: "5 pies por cada 2 niveles de mago, mínimo 5 pies"
         actual: "25 pies"
       descripcion: >
-        Puedes teletransportarte instantáneamente a un punto visible dentro del
-        alcance. Este movimiento no provoca ataques de oportunidad. Debes tener
-        línea de visión y línea de efecto hacia el destino.
+        Te teletransportas a un espacio que puedas ver, como con Puerta dimensional.
+        El salto no provoca ataques de oportunidad. Solo puedes llevar contigo a tu familiar.
+      ejemplo: >
+        Haz primero tus demás acciones y salta al final del turno. Como con Puerta dimensional,
+        después del salto debes esperar a tu siguiente turno para actuar.
+        Puedes llevar a Jocorax, pero no a otro aventurero.
+      referencia: escuela
 
     paso_dimensional:
-      tipo: poder de escuela (Teletransporte)
+      tipo: "Aptitud sortílega · Conjuración"
       uso:
-        accion: rápida
-        usos_por_dia: 1
+        accion: estándar
+        pies_por_dia: 300
+        incremento_pies: 5
       alcance:
-        formula: "30 pies por nivel"
-        actual: "300 pies"
+        formula: "30 pies por nivel de mago al día"
+        actual: "300 pies al día"
       descripcion: >
-        Puedes teletransportarte como si lanzaras dimension door. Este
-        desplazamiento no provoca ataques de oportunidad. Tras usar esta
-        habilidad, no puedes realizar más acciones hasta tu siguiente turno,
-        igual que con el conjuro dimension door.
+        Desde nivel 8 puedes repartir la reserva diaria entre varios saltos en tramos de
+        5 pies. El desplazamiento no provoca ataques de oportunidad. Cada acompañante
+        voluntario consume la misma distancia que tú.
+      ejemplo: >
+        Para cruzar un foso de 30 pies con dos aliados voluntarios, descuenta 90 pies
+        de la reserva. Si todavía tienes una acción de movimiento, puedes usarla después
+        del salto.
+      referencia: mago
 
     heroe_de_korvosa:
-      tipo: rasgo de campaña
+      tipo: "Rasgo de campaña"
       descripcion: >
-        Obtienes un bonificador +2 a las pruebas de Intimidar, Engañar y
-        Diplomacia.
+        Obtienes +2 en las pruebas de Intimidar, Engañar y Diplomacia.
+      ejemplo: >
+        Para conseguir que un guardia abra una puerta, aplica el +2 a Diplomacia
+        si negocias, a Engañar si finges tener permiso o a Intimidar si lo amenazas.
+        Usa solo la prueba que corresponda a tu enfoque.
+      referencia: ficha
 
   equipo:
     - nombre: Capa de resistencia +2

@@ -307,3 +307,33 @@ a{color:var(--red)}
   .gear-heading button,.piece button,.gear-note,.equip-link{display:none}
   .wardrobe,.piece{break-inside:avoid}
 }
+
+/* Consulta de dotes y aptitudes */
+.handbook .controls{margin-top:0}
+.handbook .group{margin:18px 0}
+.handbook .ability[hidden]{display:none}
+.handbook .ability{gap:12px}
+.handbook .ability h3{line-height:1.28}
+.ability details{margin:auto 0 0}
+.ability summary{font-size:16px;justify-content:space-between}
+.reference{padding:14px}
+.reference p{margin-bottom:10px}
+.reference a{display:block;width:fit-content;margin-top:8px;font:14px/1.5 system-ui}
+.effect-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-left:3px solid #aa814f;background:#d7ac602e;font-size:16px;color:#552917}
+.effect-line button,.jump button{font-size:15px}
+.ability .uses{margin:0;padding:0}
+.ability .uses strong{color:var(--red);margin-right:auto}
+.jump-input{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.jump-input label{flex:1;display:grid;gap:5px;font:500 14px system-ui}
+.jump-input input[type=number]{width:100%;font-size:16px}
+#jumpInfo:not(:empty){display:block;font:14px/1.4 system-ui;margin-top:8px;color:var(--red)}
+.dc-table{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.dc-table span{font:14px system-ui;border-right:1px solid var(--rule);padding-right:10px}
+.dc-table b{display:block;font-size:16px}
+@media(max-width:850px){.handbook .talents{grid-template-columns:1fr}}
+@media(max-width:540px){
+  .handbook .controls input{flex-basis:100%}
+  .handbook .box{padding:16px}
+  .handbook .uses strong{width:100%}
+  .handbook .uses button{flex:1;min-height:44px;padding:6px}
+}
