@@ -19,7 +19,17 @@ header button,#dice .controls button,.adjust button:first-child,.uses button:fir
 header button{font:600 15px var(--display);white-space:nowrap;letter-spacing:.025em}
 header button:hover:not(:disabled),.uses button:first-of-type:hover:not(:disabled),.adjust button:first-child:hover:not(:disabled),#dice .controls button:hover:not(:disabled){color:white;filter:brightness(1.2)}
 header .print{margin-left:auto;background:transparent;box-shadow:none;border:0;color:var(--gold)}
-body>section{background:linear-gradient(90deg,#140a0cde,#140a0c80 32%,transparent 49%),url(assets/netheros.webp?v=e3c109fc) center 35%/cover;background-color:#1d0e0e;border-bottom:1px solid #aa7740}
+body>section{
+  --cover:url(assets/netheros.webp?v=513b99e2);
+  --art-width:min(82%,1574px);
+  --art-inset:max(0px,50vw - 960px);
+  background:linear-gradient(90deg,#1d0e0e,#1d0e0e99 18%,transparent 35%) right var(--art-inset) top 0/var(--art-width) 100% no-repeat,
+    var(--cover) right var(--art-inset) top 42%/var(--art-width) auto no-repeat #1d0e0e;
+  border-bottom:1px solid #aa7740
+}
+@media screen and (min-width:761px){
+  #identity{width:min(1440px,93%)}
+}
 article{min-height:clamp(234px,19.5vw,348px);display:flex;flex-direction:column;justify-content:center;color:#fff4d9;text-shadow:0 2px 6px #100304;padding:24px 0}
 .edition{color:#eac48b;font:600 14px var(--display);text-transform:uppercase;letter-spacing:.16em}
 .edition:after{content:'';height:1px;width:82px;background:linear-gradient(90deg,#d09d56,transparent)}
@@ -159,7 +169,13 @@ a{color:var(--red)}
   .attr strong{padding-right:5px}
   .quick button{padding-inline:12px;font-size:14px}
   #tabs button{flex-direction:column;gap:3px;padding:9px 4px;font-size:13px}
-  body>section{background-position:72% 27%}
+  article{min-height:min(234px,26vw);padding-block:14px}
+  .title{gap:14px}
+  .seal{width:50px;height:50px}
+  .seal strong{font-size:23px}
+  h1{font-size:6.1vw}
+  article p{font-size:16px}
+  article p span{margin:0 6px}
 }
 @media(max-width:760px){
   .quick,.columns,.grid{grid-template-columns:1fr}
@@ -177,7 +193,13 @@ a{color:var(--red)}
   .seal strong{font-size:22px}
   .seal small{font-size:10px}
   .title{gap:14px}
-  article{min-height:204px}
+  /* La mano queda por encima del nombre incluso en pantallas estrechas. */
+  body>section{
+    --art-width:max(100%,510px);
+    background:linear-gradient(transparent 65%,#1d0e0e) top/100% max(33.34vw,170px) no-repeat,
+      var(--cover) 74% top/var(--art-width) auto no-repeat #1d0e0e
+  }
+  article{min-height:0;padding:max(25vw,128px) 0 14px}
   h1{font-size:clamp(35px,8vw,52px)}
   .edition{font-size:12px}
   .school{font-size:15px}
@@ -205,8 +227,6 @@ a{color:var(--red)}
   #topbar>svg{width:22px}
   #topbar span{max-width:210px}
   header button svg{width:18px}
-  body>section{background-image:linear-gradient(90deg,#150909e6,#1509099e 38%,transparent 70%),linear-gradient(0deg,#180906e8,transparent 65%),url(assets/netheros.webp?v=e3c109fc);background-position:88% top;background-size:cover}
-  article{justify-content:flex-end;min-height:188px;padding:20px 0 14px}
   .edition{font-size:11px;gap:5px}
   .edition:after{display:none}
   .title{margin:6px 0}
