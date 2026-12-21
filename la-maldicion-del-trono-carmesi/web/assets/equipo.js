@@ -24,11 +24,11 @@ function metalDefs(){
 }
 // Posición ilustrativa, sin inferir mano dominante ni alterar los modificadores de la ficha.
 const placements=[
-  ['head','Frente',/^Diadema/i,298,41],
+  ['head','Frente',/^Diadema/i,299,44],
   ['shoulders','Hombros',/^Capa/i,225,185],
   ['rod','Mano',/^Cetro de las maravillas/i,72,132],
   ['ward','Dedo',/^Anillo de protección/i,66,356],
-  ['face','Rostro',/^Máscara de la peste/i,298,76],
+  ['face','Rostro',/^Máscara de la peste/i,299,79],
   ['neck','Cuello',/^Amuleto/i,298,201],
   ['food','Dedo',/^Anillo de sustento/i,527,443],
   ['book','Permanente',/^Tomo de pensamiento claro/i,510,706]
@@ -60,8 +60,8 @@ function fingerBand(x,y,angle,gem){
 }
 function overlay(key){
   switch(key){
-    case 'head':return art(key,264,20,68,43)
-    case 'face':return art(key,258,35,79,77)
+    case 'head':return art(key,265,23,68,43)
+    case 'face':return art(key,259,38,79,77)
     case 'neck':return art(key,257,132,81,106)
     case 'ward':return fingerBand(66,356,-10,'glass')
     case 'food':return fingerBand(527,443,94,'amethyst')
@@ -87,7 +87,7 @@ function drawDoll(){
      <circle cx="300" cy="298" r="240"/><path d="M300 29L533 433H67ZM300 567L67 163H533Z"/>
     </g><ellipse cx="300" cy="878" rx="209" ry="17" fill="#412411" opacity=".16"/>
     ${layer(1,cloak())}
-    <image href="assets/mago.webp?v=92fbf87d" width="600" height="900" style="pointer-events:none"/>
+    <image href="assets/mago.webp?v=fad5f350" width="600" height="900" style="pointer-events:none"/>
     ${equipment.map(({key},i)=>layer(i,overlay(key))).join('')}
     ${focus&&show(chosen)?`<g class="locator" fill="none" stroke="#fdd679" stroke-width="3" pointer-events="none">
       <circle cx="${focus.x}" cy="${focus.y}" r="${chosen===0?36:chosen===3||chosen===6?26:44}" stroke-dasharray="13 6"/>
