@@ -87,7 +87,7 @@ function drawDoll(){
      <circle cx="300" cy="298" r="240"/><path d="M300 29L533 433H67ZM300 567L67 163H533Z"/>
     </g><ellipse cx="300" cy="878" rx="209" ry="17" fill="#412411" opacity=".16"/>
     ${layer(1,cloak())}
-    <image href="assets/mago.webp?v=a99bb240" width="600" height="900" style="pointer-events:none"/>
+    <image href="assets/mago.webp?v=cf74d99f" width="600" height="900" style="pointer-events:none"/>
     ${equipment.map(({key},i)=>layer(i,overlay(key))).join('')}
     ${focus&&show(chosen)?`<g class="locator" fill="none" stroke="#fdd679" stroke-width="3" pointer-events="none">
       <circle cx="${focus.x}" cy="${focus.y}" r="${chosen===0?36:chosen===3||chosen===6?26:44}" stroke-dasharray="13 6"/>
