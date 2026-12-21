@@ -24,14 +24,14 @@ function metalDefs(){
 }
 // Posición ilustrativa, sin inferir mano dominante ni alterar los modificadores de la ficha.
 const placements=[
-  ['head','Frente',/^Diadema/i,299,37],
-  ['shoulders','Hombros',/^Capa/i,221,182],
-  ['rod','Mano',/^Cetro de las maravillas/i,84,135],
-  ['ward','Dedo',/^Anillo de protección/i,83,355],
-  ['face','Rostro',/^Máscara de la peste/i,299,73],
-  ['neck','Cuello',/^Amuleto/i,299,212],
-  ['food','Dedo',/^Anillo de sustento/i,513,437],
-  ['book','Permanente',/^Tomo de pensamiento claro/i,497,715]
+  ['head','Frente',/^Diadema/i,298,38],
+  ['shoulders','Hombros',/^Capa/i,225,185],
+  ['rod','Mano',/^Cetro de las maravillas/i,72,132],
+  ['ward','Dedo',/^Anillo de protección/i,66,356],
+  ['face','Rostro',/^Máscara de la peste/i,298,73],
+  ['neck','Cuello',/^Amuleto/i,298,201],
+  ['food','Dedo',/^Anillo de sustento/i,527,443],
+  ['book','Permanente',/^Tomo de pensamiento claro/i,510,706]
 ]
 const equipment=placements.map(([key,zone,match,x,y])=>({key,zone,x,y,item:P.equipo.find(o=>match.test(o.nombre))}))
 const unplaced=P.equipo.filter(item=>!equipment.some(p=>p.item===item))
@@ -41,23 +41,40 @@ function art(key,x,y,w,h=w){
   return `<g transform="translate(${x} ${y}) scale(${w/64} ${h/64})" stroke="#452210" stroke-width="1">${relics[key]}</g>`
 }
 function cloak(){
-  return `<path d="M182 167Q132 244 117 460Q88 665 24 790Q124 842 301 813Q443 851 580 789Q515 662 488 455Q468 235 416 167Z" fill="url(#velvet)" stroke="#532815" stroke-width="7"/>
-    <path d="M178 194Q146 254 122 475Q108 655 39 786L147 813M422 194Q459 277 477 475Q492 655 564 786L459 814" fill="none" stroke="#d4a554" stroke-width="4"/>
-    <path d="M150 386Q137 645 65 792L107 772L126 807L178 733M452 386Q458 645 537 792L495 773L478 807L422 733" stroke="none" fill="#240615" opacity=".52"/>`
+  // Pliegues y ribete de la capa, detrás del cuerpo y de las mangas.
+  return `<path d="M170 181Q120 308 112 469Q104 660 15 776L51 764L29 801L101 782L83 814Q212 770 300 808Q470 772 549 812L534 783L586 793Q512 678 493 462L430 181Z" fill="url(#velvet)" stroke="#220f18" stroke-width="5"/>
+    <path d="M123 430Q121 608 37 759L69 743L51 783L117 763L99 798M482 424Q512 672 567 783L522 770L534 794" fill="none" stroke="#dd9c50" stroke-width="5"/>
+    <path d="M171 396Q131 681 67 747L117 715L81 760L147 730L110 793L203 678M435 386Q461 607 556 772L481 728L512 779L448 745Z" fill="#260d19" opacity=".8"/>
+    <path d="M107 688L146 542L97 711L153 657M520 738L489 646L544 755" fill="#dc4634" opacity=".8"/>`
+}
+function clasp(x){
+  return `<g transform="translate(${x},185)" stroke="#281315" stroke-width="2">
+    <path fill="url(#ore)" d="M0 -23L5 -12L17 -16L13 -5L22 1L11 7L13 18L4 13L0 23L-6 13L-16 17L-12 5L-22 -1L-12 -6L-16 -17L-5 -12Z"/>
+    <circle r="13" fill="url(#ore)"/><circle r="8" fill="url(#ruby)"/><path stroke="#ffe0a2" d="M-5 -3L-2 -6"/></g>`
+}
+function fingerBand(x,y,angle,gem){
+  return `<g transform="translate(${x} ${y}) rotate(${angle})" stroke="#331514" stroke-width="1.4">
+    <path d="M-5 -7Q0 -10 6 -6L6 6Q1 8 -5 7Z" fill="url(#ore)"/>
+    <path d="M-8 0L-4 -6H4L8 0L4 6H-4Z" fill="url(#ore)"/>
+    <path d="M-5 0L0 -4L5 0L0 4Z" fill="url(#${gem})"/></g>`
 }
 function overlay(key){
   switch(key){
-    case 'head':return art(key,267,19,64,39)
-    case 'face':return art(key,257,31,83,76)
-    case 'neck':return art(key,263,135,72,109)
-    case 'ward':return '<g transform="rotate(-8 83 355)">'+art(key,69,344,27,19)+'</g>'
-    case 'food':return '<g transform="rotate(84 513 437)">'+art(key,501,428,24,18)+'</g>'
-    case 'book':return art(key,447,665,100)
-    case 'rod':return `<path d="M77 179L91 179L89 318L79 318ZM79 370L89 370L88 470L80 470Z" fill="url(#ore)" stroke="#421e0a" stroke-width="2"/>
-       ${art(key,20,104,128,117)}<path d="M84 451L94 464L84 483L74 464Z" fill="url(#ore)"/>`
-    case 'shoulders':return `<path d="M220 182Q299 225 379 182M220 182Q299 255 379 182" stroke="#eac576" stroke-width="4" stroke-dasharray="6 2" fill="none"/>
-      <g fill="url(#velvet)" stroke="#c39851" stroke-width="3"><path d="M228 149Q160 135 151 228L218 189Z"/><path d="M371 149Q439 135 448 228L381 189Z"/></g>
-      ${[219,380].map(x=>`<circle cx="${x}" cy="180" r="18" fill="url(#ore)"/><circle cx="${x}" cy="180" r="11" fill="url(#ruby)"/>`).join('')}`
+    case 'head':return art(key,264,17,68,43)
+    case 'face':return art(key,258,32,79,77)
+    case 'neck':return art(key,257,132,81,106)
+    case 'ward':return fingerBand(66,356,-10,'glass')
+    case 'food':return fingerBand(527,443,94,'ruby')
+    case 'book':return art(key,462,657,97)
+    case 'rod':return `<g stroke="#281318" stroke-width="2">
+       <path d="M65 179L79 179L77 314L67 314ZM67 370L77 370L76 470L68 470Z" fill="url(#ore)"/>
+       <path d="M65 240L79 236V303L66 307ZM66 382L78 380V428L66 430Z" fill="#471321"/>
+       <path d="M65 250L79 245M65 261L79 256M65 272L79 267M65 283L79 278M65 294L79 289M66 393L78 389M66 404L78 400M66 415L78 411" stroke="#cb9757"/>
+       ${art(key,8,104,128,117)}<path d="M72 451L82 464L72 483L62 464Z" fill="url(#ore)"/>
+       <path d="M72 459L76 465L72 474L68 465Z" fill="url(#glass)"/></g>`
+    case 'shoulders':return `<path d="M225 185Q298 231 371 185M225 185Q298 255 371 185" stroke="#281210" stroke-width="6" fill="none"/>
+      <path d="M225 185Q298 231 371 185M225 185Q298 255 371 185" stroke="#f7c57f" stroke-width="3" stroke-dasharray="5 2" fill="none"/>
+      ${clasp(225)}${clasp(371)}`
   }
 }
 function drawDoll(){
@@ -70,11 +87,11 @@ function drawDoll(){
      <circle cx="300" cy="298" r="240"/><path d="M300 29L533 433H67ZM300 567L67 163H533Z"/>
     </g><ellipse cx="300" cy="878" rx="209" ry="17" fill="#412411" opacity=".16"/>
     ${layer(1,cloak())}
-    <image href="assets/mago.webp" width="600" height="900" style="pointer-events:none"/>
+    <image href="assets/mago.webp?v=04332ad5" width="600" height="900" style="pointer-events:none"/>
     ${equipment.map(({key},i)=>layer(i,overlay(key))).join('')}
     ${focus&&show(chosen)?`<g class="locator" fill="none" stroke="#fdd679" stroke-width="3" pointer-events="none">
-      <circle cx="${focus.x}" cy="${focus.y}" r="49" stroke-dasharray="13 6"/>
-      <circle cx="${focus.x}" cy="${focus.y}" r="54" opacity=".7"/></g>`:''}
+      <circle cx="${focus.x}" cy="${focus.y}" r="${chosen===0?36:chosen===3||chosen===6?26:44}" stroke-dasharray="13 6"/>
+      <circle cx="${focus.x}" cy="${focus.y}" r="${chosen===0?40:chosen===3||chosen===6?30:48}" opacity=".7"/></g>`:''}
     </svg>`
 }
 function gearSlot(p,i){
