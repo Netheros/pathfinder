@@ -29,3 +29,17 @@ En [`la-maldicion-del-trono-carmesi/`](la-maldicion-del-trono-carmesi/):
 Los cambios de estado durante la partida (puntos de golpe, espacios de
 conjuro, notas) se guardan solo en el navegador de cada visitante; la web
 no persiste nada en el repositorio.
+
+## Licencias
+
+- La [licencia MIT](LICENSE-MIT) se aplica al código de
+  `la-maldicion-del-trono-carmesi/web/` y `.github/workflows/`.
+- La licencia [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE-CC-BY-NC-SA)
+  (CC BY-NC-SA 4.0) se aplica a los datos y textos de campaña de
+  `la-maldicion-del-trono-carmesi/`, incluidos los archivos YAML,
+  `CHANGELOG.md`, `AGENTS.md` y `README.md`.
+
+Quedan fuera de ambas licencias la guía de Treantmonk
+(`treantmonk_guide_wizards_being_a_god.md`), copiada de una web pública como
+referencia, su traducción al español (`treantmonk_guide_wizards_being_a_god.es.md`)
+y cualquier material de Pathfinder propiedad de Paizo.
