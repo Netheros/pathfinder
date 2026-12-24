@@ -13,6 +13,8 @@ module Validate
   # Bonificadores que no cuentan contra ataques de toque / desprevenido.
   SIN_TOQUE = %w[armadura escudo natural].freeze
   SIN_DESPREVENIDO = %w[destreza esquiva].freeze
+  # Ranuras de equipo que la web sabe colocar sobre el personaje.
+  RANURAS = %w[frente hombros mano anillo rostro cuello permanente].freeze
 
   module_function
 
@@ -63,6 +65,16 @@ module Validate
     nombres_equipo = p.fetch('equipo').map { |o| o.fetch('nombre') }
     check(errors, nombres_equipo.uniq.length == nombres_equipo.length,
           "#{nombre}.equipo: nombres duplicados")
+    ranuras = p.fetch('equipo').filter_map { |o| o['ranura'] }
+    ranuras.each do |ranura|
+      check(errors, RANURAS.include?(ranura),
+            "#{nombre}.equipo: ranura no válida: #{ranura}")
+    end
+    ranuras.tally.each do |ranura, cantidad|
+      maximo = ranura == 'anillo' ? 2 : 1
+      check(errors, cantidad <= maximo,
+            "#{nombre}.equipo: #{cantidad} objetos en la ranura #{ranura} (máximo #{maximo})")
+    end
   end
 
   def lanzamiento(errors, p)

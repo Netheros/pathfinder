@@ -23,17 +23,25 @@ function metalDefs(){
   }).map(([id,colors])=>`<linearGradient id="${id}" x2="95%" y2="35%">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`).join('')+'</defs></svg>'
 }
 // Posición ilustrativa, sin inferir mano dominante ni alterar los modificadores de la ficha.
+// Cada pieza se coloca por su campo `ranura` en la ficha, no por el nombre:
+// renombrar un objeto no lo hace desaparecer del muñeco. Los dos anillos se
+// asignan en el orden en que aparecen en el equipo de la ficha.
 const placements=[
-  ['head','Frente',/^Diadema/i,299,44],
-  ['shoulders','Hombros',/^Capa/i,225,185],
-  ['rod','Mano',/^Cetro de las maravillas/i,72,132],
-  ['ward','Dedo',/^Anillo de protección/i,66,356],
-  ['face','Rostro',/^Máscara de la peste/i,299,79],
-  ['neck','Cuello',/^Amuleto/i,298,201],
-  ['food','Dedo',/^Anillo de sustento/i,527,443],
-  ['book','Permanente',/^Tomo de pensamiento claro/i,510,706]
+  ['head','Frente','frente',299,44],
+  ['shoulders','Hombros','hombros',225,185],
+  ['rod','Mano','mano',72,132],
+  ['ward','Dedo','anillo',66,356],
+  ['face','Rostro','rostro',299,79],
+  ['neck','Cuello','cuello',298,201],
+  ['food','Dedo','anillo',527,443],
+  ['book','Permanente','permanente',510,706]
 ]
-const equipment=placements.map(([key,zone,match,x,y])=>({key,zone,x,y,item:P.equipo.find(o=>match.test(o.nombre))}))
+const placed=new Set()
+const equipment=placements.map(([key,zone,ranura,x,y])=>{
+  const item=P.equipo.find(o=>o.ranura===ranura&&!placed.has(o))
+  if(item)placed.add(item)
+  return {key,zone,x,y,item}
+})
 const unplaced=P.equipo.filter(item=>!equipment.some(p=>p.item===item))
 let chosen=equipment.findIndex(p=>p.item)
 const invisible=new Set()

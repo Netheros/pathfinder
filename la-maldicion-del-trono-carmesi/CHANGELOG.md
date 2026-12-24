@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 2026-12-24
+
+### Equipo de Netheros
+
+Cada objeto de `equipo` en `ficha_netheros.yaml` declara ahora su `ranura`
+(`frente`, `hombros`, `mano`, `anillo`, `rostro`, `cuello`, `permanente`).
+La web coloca las piezas sobre el personaje por ese campo en lugar de buscar
+por nombre, y el validador del build comprueba que las ranuras sean válidas
+y no se repitan salvo `anillo`, que admite dos.
+
 ## 2026-12-20
 
 ### Aptitudes y dotes de Netheros

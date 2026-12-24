@@ -60,6 +60,7 @@ Un agente de IA que trabaje en este directorio debe mantener fichas, notas y doc
   - `habilidades`
   - `idiomas`
 - En atributos, usar `valor` y `modificador`.
+- En `equipo`, cada objeto equipado debe declarar su `ranura` (`frente`, `hombros`, `mano`, `anillo`, `rostro`, `cuello` o `permanente`); la web coloca las piezas sobre el personaje por ese campo, no por el nombre. Solo `anillo` admite dos objetos.
 - En secciones numéricas derivadas, usar nombres explícitos como `base`, `bonificadores`, `modificador_atributo`, `subtotal` y `total`.
 - En `clase_de_armadura`, desglosar al menos `base`, `bonificadores`, `total`, `toque` y `desprevenido`.
 - En `lanzamiento_de_conjuros.espacios_por_nivel`, desglosar cada nivel por fuente cuando sea relevante, con al menos `base_clase`, `bonificacion_atributo_clave`, cualquier bonificación específica de clase o especialización aplicable, y `total`.
