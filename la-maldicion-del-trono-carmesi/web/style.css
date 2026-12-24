@@ -20,7 +20,7 @@ header button{font:600 15px var(--display);white-space:nowrap;letter-spacing:.02
 header button:hover:not(:disabled),.uses button:first-of-type:hover:not(:disabled),.adjust button:first-child:hover:not(:disabled),#dice .controls button:hover:not(:disabled){color:white;filter:brightness(1.2)}
 header .print{margin-left:auto;background:transparent;box-shadow:none;border:0;color:var(--gold)}
 body>section{
-  --cover:url(assets/netheros.webp?v=513b99e2);
+  --cover:url(assets/netheros.webp);
   --art-width:min(82%,1574px);
   --art-inset:max(0px,50vw - 960px);
   background:linear-gradient(90deg,#1d0e0e,#1d0e0e99 18%,transparent 35%) right var(--art-inset) top 0/var(--art-width) 100% no-repeat,
