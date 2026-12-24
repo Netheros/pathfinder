@@ -283,22 +283,30 @@ personaje:
 
   equipo:
     - nombre: Capa de resistencia +2
+      ranura: hombros
       efecto: "+2 a todas las salvaciones"
     - nombre: Amuleto de armadura natural +1
+      ranura: cuello
       efecto: "+1 CA natural"
     - nombre: Anillo de protección +1
+      ranura: anillo
       efecto: "+1 CA desvío"
     - nombre: Anillo de sustento
+      ranura: anillo
       efecto: "No necesita comer/beber y descansa en 2h"
     - nombre: Máscara de la peste
+      ranura: rostro
       efecto: >
         +2 a salvaciones contra enfermedad y mareo. Inmunidad al virus de la
         sangre. Alineamiento indetectable.
     - nombre: Diadema de vasto intelecto +2
+      ranura: frente
       efecto: "+2 INT"
     - nombre: Cetro de las maravillas
+      ranura: mano
       efecto: "Efecto aleatorio"
     - nombre: Tomo de pensamiento claro +1
+      ranura: permanente
       efecto: "+1 INT permanente"
 
   efectos_permanentes:
