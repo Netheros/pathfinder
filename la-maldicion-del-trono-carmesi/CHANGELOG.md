@@ -2,6 +2,11 @@
 
 ## 2026-12-24
 
+### Idiomas de Netheros
+
+Se corrige una errata en la lista de idiomas: «Diacrónico» pasa a ser
+«Dracónico».
+
 ### Equipo de Netheros
 
 Cada objeto de `equipo` en `ficha_netheros.yaml` declara ahora su `ranura`
